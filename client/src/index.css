@@ -1,0 +1,53 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:       #002f2f;
+  --teal-mid:   #0d4a4a;
+  --teal-light: #e8f0f0;
+  --sand:       #f6f6f5;
+  --pink:       #eeb4ac;
+  --pink-light: #fdf2f0;
+  --turq:       #73c0b6;
+  --gray:       #a7a8a9;
+  --text:       #002f2f;
+  --text-mid:   #3d5c5c;
+  --text-muted: #7a9090;
+  --danger:     #c0392b;
+  --danger-bg:  #fdf0ef;
+  --danger-bdr: #e8b4b0;
+  --warn:       #b7660a;
+  --warn-bg:    #fef8ef;
+  --warn-bdr:   #f0d08a;
+  --ok:         #1a6b3c;
+  --ok-bg:      #eef7f2;
+  --ok-bdr:     #90d4b0;
+  --info:       #1a4a7a;
+  --info-bg:    #eef4fb;
+  --info-bdr:   #90b8e0;
+  --border:     rgba(0,47,47,0.12);
+  --radius:     10px;
+  --radius-lg:  14px;
+  --shadow:     0 1px 4px rgba(0,47,47,0.08);
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: var(--sand);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+input, select, button { font-family: inherit; }
+
+.font-zilla { font-family: 'Zilla Slab', serif; }
+
+.sec-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}

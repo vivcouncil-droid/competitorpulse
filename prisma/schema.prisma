@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Route {
+  id          String     @id @default(cuid())
+  fromCity    String
+  toCity      String
+  createdAt   DateTime   @default(now())
+  snapshots   Snapshot[]
+
+  @@unique([fromCity, toCity])
+  @@map("routes")
+}
+
+model Snapshot {
+  id          String   @id @default(cuid())
+  routeId     String
+  travelDate  String
+  crawledAt   DateTime @default(now())
+  route       Route    @relation(fields: [routeId], references: [id])
+  trips       Trip[]
+
+  @@map("snapshots")
+}
+
+model Trip {
+  id             String   @id @default(cuid())
+  snapshotId     String
+  snapshot       Snapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+  competitor     String
+  platform       String   @default("all")
+  departureTime  String
+  arrivalTime    String?
+  durationMin    Int?
+  priceEur       Float
+  currency       String   @default("EUR")
+  operator       String?
+  isDirect       Boolean  @default(true)
+  hasPromo       Boolean  @default(false)
+  promoLabel     String?
+  seatClass      String?
+  availableSeats Int?
+
+  @@map("trips")
+}
+
+model TrackedCompetitor {
+  id       String   @id @default(cuid())
+  domain   String   @unique
+  name     String
+  isActive Boolean  @default(true)
+  addedAt  DateTime @default(now())
+
+  @@map("tracked_competitors")
+}
+
+model AiRecommendation {
+  id          String   @id @default(cuid())
+  snapshotId  String   @unique
+  platform    String
+  analysis    String   @db.Text
+  gap         String   @db.Text
+  rootCause   String   @db.Text
+  action      String   @db.Text
+  generatedAt DateTime @default(now())
+
+  @@map("ai_recommendations")
+}
